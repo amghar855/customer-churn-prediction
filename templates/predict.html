@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
+    <div class="glass rounded-2xl p-8 shadow-2xl">
+        <div class="border-b border-gray-700 pb-6 mb-6">
+            <h2
+                class="text-3xl font-bold bg-gradient-to-r from-ai-primary to-ai-secondary bg-clip-text text-transparent">
+                Customer Churn Prediction
+            </h2>
+            <p class="mt-2 text-gray-400">Enter customer details below (Encoded Values required).</p>
+        </div>
+
+        <form id="predictForm" class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Numerical features -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-1">Credit Score</label>
+                    <input type="number" name="CreditScore" required
+                        class="w-full bg-slate-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-ai-primary transition">
+                    <p class="text-xs text-gray-500 mt-1">Customer's credit score (350-850).</p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-1">Geography</label>
+                    <select name="Geography" required
+                        class="w-full bg-slate-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-ai-primary transition">
+                        <option value="France">France</option>
+                        <option value="Germany">Germany</option>
+                        <option value="Spain">Spain</option>
+                    </select>
+                    <p class="text-xs text-gray-500 mt-1">Customer's residence location.</p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-1">Gender</label>
+                    <select name="Gender" required
+                        class="w-full bg-slate-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-ai-primary transition">
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                    <p class="text-xs text-gray-500 mt-1">Customer's gender.</p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-1">Age</label>
+                    <input type="number" name="Age" required
+                        class="w-full bg-slate-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-ai-primary transition">
+                    <p class="text-xs text-gray-500 mt-1">Age in years.</p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-1">Tenure</label>
+                    <input type="number" name="Tenure" required
+                        class="w-full bg-slate-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-ai-primary transition">
+                    <p class="text-xs text-gray-500 mt-1">Years as a bank client.</p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-1">Balance</label>
+                    <input type="number" step="0.01" name="Balance" required
+                        class="w-full bg-slate-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-ai-primary transition">
+                    <p class="text-xs text-gray-500 mt-1">Account balance ($).</p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-1">Num Of Products</label>
+                    <input type="number" name="NumOfProducts" required
+                        class="w-full bg-slate-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-ai-primary transition">
+                    <p class="text-xs text-gray-500 mt-1">Number of bank products held.</p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-1">Has Credit Card?</label>
+                    <select name="HasCrCard" required
+                        class="w-full bg-slate-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-ai-primary transition">
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                    <p class="text-xs text-gray-500 mt-1">Does the customer hold a credit card?</p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-1">Is Active Member?</label>
+                    <select name="IsActiveMember" required
+                        class="w-full bg-slate-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-ai-primary transition">
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                    <p class="text-xs text-gray-500 mt-1">Is the customer an active member?</p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-1">Estimated Salary</label>
+                    <input type="number" step="0.01" name="EstimatedSalary" required
+                        class="w-full bg-slate-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-ai-primary transition">
+                    <p class="text-xs text-gray-500 mt-1">Annual estimated salary ($).</p>
+                </div>
+            </div>
+
+            <div class="flex justify-end pt-6">
+                <button type="submit"
+                    class="bg-ai-primary hover:bg-ai-secondary text-white font-bold py-3 px-8 rounded-full transition-all duration-300 shadow-lg hover:shadow-ai-primary/50">
+                    Predict Churn
+                </button>
+            </div>
+        </form>
+
+        <div id="resultArea"
+            class="mt-8 hidden animate-fade-in relative overflow-hidden rounded-xl border border-gray-700 bg-slate-900/50 p-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="text-xl font-semibold text-white">Prediction Result</h3>
+                    <p class="text-gray-400 text-sm mt-1">Based on the model analysis</p>
+                </div>
+                <div class="text-right">
+                    <div id="churnLabel" class="text-3xl font-bold"></div>
+                    <div id="churnProb" class="text-sm text-gray-400"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('predictForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formData = new FormData(e.target);
+
+        // UI Loading state
+        const btn = e.target.querySelector('button[type="submit"]');
+        const originalText = btn.innerText;
+        btn.innerText = 'Processing...';
+        btn.disabled = true;
+
+        try {
+            const response = await fetch('/predict', {
+                method: 'POST',
+                body: formData
+            });
+            const result = await response.json();
+
+            const resultArea = document.getElementById('resultArea');
+            const churnLabel = document.getElementById('churnLabel');
+            const churnProb = document.getElementById('churnProb');
+
+            resultArea.classList.remove('hidden');
+
+            if (result.error) {
+                churnLabel.innerText = "Error";
+                churnLabel.className = "text-3xl font-bold text-red-500";
+                churnProb.innerText = result.error;
+            } else {
+                const isChurn = result.prediction === 1;
+                churnLabel.innerText = isChurn ? "Churn Risk: HIGH" : "Churn Risk: LOW";
+                churnLabel.className = `text-3xl font-bold ${isChurn ? 'text-red-500' : 'text-green-500'}`;
+                churnProb.innerText = `Probability: ${(result.probability * 100).toFixed(2)}%`;
+            }
+        } catch (err) {
+            console.error(err);
+            alert('An error occurred during prediction.');
+        } finally {
+            btn.innerText = originalText;
+            btn.disabled = false;
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="relative overflow-hidden">
+    <!-- Background Gradient -->
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-ai-primary/20 rounded-full blur-[100px] -z-10"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16 text-center lg:pt-32">
+        <h1 class="mx-auto max-w-4xl font-display text-5xl font-medium tracking-tight text-slate-100 sm:text-7xl">
+            Predict Customer <span class="text-ai-accent">Churn</span> with 
+            <span class="relative whitespace-nowrap text-ai-secondary">
+                <span class="relative">Precision</span>
+            </span>
+        </h1>
+        <p class="mx-auto mt-6 max-w-2xl text-lg tracking-tight text-slate-400">
+            Leverage our advanced Random Forest model to identify at-risk customers instantly. 
+            Data-driven insights to boost retention and revenue.
+        </p>
+        <div class="mt-10 flex justify-center gap-x-6">
+            <a href="/predict" class="group relative inline-flex justify-center rounded-full p-[2px] focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai-primary">
+                <span class="absolute inset-0 rounded-full bg-gradient-to-r from-ai-primary to-ai-secondary opacity-75 transition-opacity group-hover:opacity-100 blur-[2px]"></span>
+                <span class="relative block rounded-full bg-slate-900 px-8 py-3 text-sm font-semibold text-white">
+                    Start Prediction <span aria-hidden="true">&rarr;</span>
+                </span>
+            </a>
+            <a href="/dashboard" class="inline-flex justify-center rounded-full px-4 py-3 text-sm font-semibold text-slate-200 hover:bg-slate-800 transition">
+                View Analysis
+            </a>
+        </div>
+        
+        <div class="mt-20 glass rounded-2xl p-8 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="p-4">
+                <div class="text-ai-accent text-4xl font-bold mb-2">91%</div>
+                <div class="text-slate-400">Model Accuracy</div>
+            </div>
+            <div class="p-4 border-t md:border-t-0 md:border-l border-gray-700">
+                <div class="text-ai-secondary text-4xl font-bold mb-2">Real-time</div>
+                <div class="text-slate-400">Inference Speed</div>
+            </div>
+            <div class="p-4 border-t md:border-t-0 md:border-l border-gray-700">
+                <div class="text-ai-primary text-4xl font-bold mb-2">Secure</div>
+                <div class="text-slate-400">Data Processing</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
